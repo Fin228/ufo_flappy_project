@@ -16,28 +16,34 @@ const CONFIG = {
   ufoHeight: 34
 };
 
-// ASSETS — прямая загрузка изображений
+// ASSETS — прямая загрузка изображений из корневой папки
 
 const assets = {
     bird: new Image(),
     background: new Image(),
     pipe: new Image(),
     ground: new Image(),
-
     cloud1: new Image(),
     cloud2: new Image(),
     cloud3: new Image()
 };
 
-// Прямые пути к файлам
-assets.bird.src = "./assets/ufo.png";
-assets.background.src = "./assets/background.png";
-assets.pipe.src = "./assets/block.png";
-assets.ground.src = "./assets/ground.png";
+// Прямые пути к изображениям
+assets.bird.src = "./ufo.png";
+assets.background.src = "./background.png";
+assets.pipe.src = "./block.png";
+assets.ground.src = "./ground.png";
 
-assets.cloud1.src = "./assets/cloud1.png";
-assets.cloud2.src = "./assets/cloud2.png";
-assets.cloud3.src = "./assets/cloud3.png";
+assets.cloud1.src = "./cloud1.png";
+assets.cloud2.src = "./cloud2.png";
+assets.cloud3.src = "./cloud3.png";
+
+// Проверка загрузки
+Object.entries(assets).forEach(([name, img]) => {
+    img.onload = () => console.log("Загружено:", name);
+
+    img.onerror = () => console.error("Ошибка загрузки:", img.src);
+});
 
 const startScreen = document.getElementById("startScreen");
 const gameOverScreen = document.getElementById("gameOverScreen");
