@@ -16,19 +16,28 @@ const CONFIG = {
   ufoHeight: 34
 };
 
-const assets = {};
-function loadImage(name, src) {
-  const img = new Image();
-  img.src = src;
-  assets[name] = img;
-}
-loadImage("background", "assets/background.png");
-loadImage("cloud1", "assets/cloud1.png");
-loadImage("cloud2", "assets/cloud2.png");
-loadImage("cloud3", "assets/cloud3.png");
-loadImage("ufo", "assets/ufo.png");
-loadImage("block", "assets/block.png");
-loadImage("ground", "assets/ground.png");
+// ASSETS — прямая загрузка изображений
+
+const assets = {
+    bird: new Image(),
+    background: new Image(),
+    pipe: new Image(),
+    ground: new Image(),
+
+    cloud1: new Image(),
+    cloud2: new Image(),
+    cloud3: new Image()
+};
+
+// Прямые пути к файлам
+assets.bird.src = "./assets/ufo.png";
+assets.background.src = "./assets/background.png";
+assets.pipe.src = "./assets/block.png";
+assets.ground.src = "./assets/ground.png";
+
+assets.cloud1.src = "./assets/cloud1.png";
+assets.cloud2.src = "./assets/cloud2.png";
+assets.cloud3.src = "./assets/cloud3.png";
 
 const startScreen = document.getElementById("startScreen");
 const gameOverScreen = document.getElementById("gameOverScreen");
